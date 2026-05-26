@@ -1,0 +1,23 @@
+# --------------------
+# Flutter / Dart 忽略项
+# --------------------
+.dart_tool/
+build/
+.pub-cache/
+.packages
+*.log
+
+# --------------------
+# Python / 后端忽略项
+# --------------------
+backend/.venv/
+backend/__pycache__/
+*.pyc
+
+# --------------------
+# 🚨 绝对隐私与数据忽略项 🚨
+# --------------------
+# 忽略所有的 SQLite 数据库文件，防止用户的账单和规则泄露
+*.db
+*.sqlite
+backend/finance_dict.db
