@@ -1,17 +1,54 @@
-# finance_tracker
+# 极简记账 Pro (Finance Tracker Pro) 🚀
 
-A new Flutter project.
+> 本项目是在 **Gemini 大模型** 的深度协助下，从零到一架构并开发完成的跨平台智能记账桌面端应用。
 
-## Getting Started
+传统记账软件往往需要将用户的核心财务数据上传至云端进行分析，存在极大的隐私泄露风险。为了解决这一痛点，我们打造了这款 **“本地优先 (Local-First)”** 的记账神器。
 
-This project is a starting point for a Flutter application.
+## ✨ 核心突破与功能
 
-A few resources to get you started if this is your first Flutter project:
+- 🛡️ **绝对的数据主权 (BYOK)：** 用户自带 DeepSeek API Key，数据在本地脱敏（剔除单号、余额、姓名），仅提取纯商户名发送至大模型分析，且分析结果 100% 留存在本地 SQLite 数据库中。
+- 🧠 **双擎智能分类：** - **本地规则引擎：** 自动记忆你的修改习惯，越用越聪明，拦截高频消费，节省 API 调用费用。
+  - **大模型引擎：** 接入 DeepSeek，精准识别长尾和复杂账单。
+- 📦 **硬核账单兼容：** 我们重写了底层的双引擎防弹解析器，无视乱码和特殊符号，完美支持**微信 (XLSX)** 与 **支付宝 (CSV)** 官方导出的原始账单文件。
+- 🎨 **原生级 UI 体验：** 苹果级丝滑动画，全局自适应的日间/深色模式，3D 数据可视化面板。
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🛠️ 如何在本地运行本项目？
+
+本项目采用前后端分离的“单机双核”架构，请按照以下步骤启动：
+
+### 1. 启动本地 AI 代理引擎 (Python 后端)
+你需要 Python 3.8+ 环境来启动连接大模型的本地通道。
+
+```bash
+# 进入后端目录
+cd backend
+
+# 安装必要的依赖包
+pip install fastapi uvicorn openai pandas
+
+# 启动服务器 (默认运行在 [http://127.0.0.1:8000](http://127.0.0.1:8000))
+uvicorn api_server:app --reload
+```
+
+### 2. 启动客户端应用 (Flutter 前端)
+确保你已经安装了 Flutter SDK 和 Windows 桌面开发环境 (Visual Studio C++)。
+
+```bash
+# 在项目根目录获取 Flutter 依赖
+flutter pub get
+
+# 在 Windows 桌面端编译并运行
+flutter run -d windows
+```
+
+### 3. 应用内配置
+1. 运行软件后，点击底部导航栏进入 **[设置]** 页面。
+2. 填入你的 DeepSeek API Key 并保存。
+3. 前往 **[导入]** 页面，选择你从微信或支付宝下载的账单，享受瞬间分类的快感吧！
+
+---
+
+## 🤝 致谢
+本项目从底层架构设计、GBK 编码顽疾攻克、到 SQLite 数据库的引入，均由 Gemini AI 提供深度技术咨询与代码构建支持。
